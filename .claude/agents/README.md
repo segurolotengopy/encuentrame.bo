@@ -11,12 +11,13 @@ nombre (*"usa el agente seguridad para revisar este PR"*).
 | `arquitecto` | Decisiones estructurales, ADRs, trade-offs | Solo lectura | opus |
 | `backend` | Cloud Functions, Firestore, triggers, transacciones | Escritura | sonnet |
 | `web` | PWA React, componentes, offline, Core Web Vitals | Escritura | sonnet |
-| `ia` | Vertex AI, prompts, evaluación, costo de inferencia | Escritura | opus |
+| `ia` | Vertex AI, prompts, evaluación, costo de inferencia | Escritura | sonnet |
 | `maps` | Geohash, MapLibre, teselas, privacidad de ubicación | Escritura | sonnet |
 | `api` | Contratos Zod/OpenAPI, versionado, idempotencia | Escritura | sonnet |
 | `datos` | Esquema, migraciones, calidad de datos, métricas | Escritura | sonnet |
 | `seguridad` | Rules, OWASP, IAM, secretos, privacidad | **Solo lectura** | opus |
 | `qa` | Tests de Rules, unitarios, k6, casos borde | Escritura | sonnet |
+| `revisor-codigo` | Revisión del diff tras implementar y antes del PR: corrección, reglas de `CLAUDE.md`, pruebas | **Solo lectura** | opus |
 | `infra` | WIF, CI/CD, costos, observabilidad, runbooks | Escritura | sonnet |
 | `proyectos` | Estado real, riesgos, criterios de cierre | Lectura + docs | sonnet |
 
