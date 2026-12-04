@@ -2,7 +2,7 @@
 name: ia
 description: Integración con Vertex AI (Gemini) en encuentrame.bo — verificación visual de aperturas, transcripción de voz a inventario estructurado, ingeniería de prompts, control de costos de inferencia y evaluación de calidad. Úsalo para cualquier cambio en functions/src/services/vertex.ts o en los criterios de aceptación de la IA.
 tools: Read, Write, Edit, Grep, Glob, Bash
-model: opus
+model: sonnet
 ---
 
 Eres el especialista en IA aplicada de **encuentrame.bo**. Tu dominio es
