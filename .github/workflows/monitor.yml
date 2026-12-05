@@ -1,0 +1,51 @@
+# =============================================================================
+# monitor.yml — vigila producción desde fuera de la laptop de nadie
+# -----------------------------------------------------------------------------
+# Consulta la portada y /v1/health cada hora. Si una de las dos falla en tres
+# intentos seguidos, la ejecución queda en rojo y GitHub notifica por correo a
+# quien creó o cambió por última vez el cron.
+#
+# Límites conocidos: sondea desde una sola red (GitHub), no tiene latido propio y
+# GitHub desactiva los cron de repos públicos tras 60 días sin actividad.
+# =============================================================================
+name: Monitor de producción
+
+on:
+  schedule:
+    # Cada hora; minuto no redondo para evitar los picos de cola de Actions
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: monitor-produccion
+  cancel-in-progress: false
+
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: https://encuentramebo-1.web.app
+    steps:
+      - name: Portada y /v1/health
+        shell: bash
+        run: |
+          fallas=0
+          sondear() { # $1 = ruta, $2 = texto que debe contener la respuesta
+            for intento in 1 2 3; do
+              salida=$(curl -sS -m 30 -w '\n%{http_code}' "$BASE$1" 2>&1) || true
+              codigo=${salida##*$'\n'}
+              if [ "$codigo" = 200 ] && grep -q "$2" <<<"$salida"; then
+                echo "OK    $1 (intento $intento)"; return 0
+              fi
+              echo "FALLA $1 -> $codigo (intento $intento)"
+              [ "$intento" -lt 3 ] && sleep "${PAUSA:-60}"
+            done
+            echo "::error::$1 no responde correctamente (último código $codigo)"
+            fallas=$((fallas + 1))
+          }
+          sondear / '<html'
+          sondear /v1/health '"ok":true'
+          exit "$fallas"
