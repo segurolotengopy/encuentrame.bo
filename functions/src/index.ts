@@ -1,5 +1,5 @@
 /**
- * encuentrame.bo — Cloud Functions 2ª gen (Node 20, ESM)
+ * encuentrame.bo — Cloud Functions 2ª gen (Node 22, ESM)
  * - api: REST v1 (Hono) montada bajo Firebase Hosting rewrite /v1/**
  * - triggers: pipeline asíncrono de verificación de aperturas + indexador
  */
