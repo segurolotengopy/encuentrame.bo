@@ -17,7 +17,7 @@ encuentrame.bo se construirá como una **PWA offline-first** sobre una fundació
 | Verificación de foto | Rekognition | Vertex AI — Gemini multimodal (visión) |
 | Voz → inventario | Bedrock (Claude/Titan) | Vertex AI — Gemini (audio + extracción estructurada JSON) |
 | Base de datos | DynamoDB | Cloud Firestore (Native mode) con persistencia offline |
-| Lógica de negocio | Lambda | Cloud Functions for Firebase 2ª gen (Node 20, TypeScript) |
+| Lógica de negocio | Lambda | Cloud Functions for Firebase 2ª gen (Node 22, TypeScript) |
 | Archivos/fotos | S3 | Cloud Storage for Firebase |
 | Geolocalización | Location Service | Geohashing en Firestore + MapLibre GL (tiles OSM) + Google Geocoding API (bajo volumen) |
 | Colas / asincronía | SQS/Kinesis | Cloud Tasks + Eventarc + triggers de Firestore/Storage |
@@ -156,7 +156,7 @@ match /search_index/{id}    { allow read: if true; allow write: if false; }
 
 ### 2.4 Arquitectura API-First
 
-- **Estilo:** REST versionado (`/v1/...`) servido por una única Cloud Function `api` (Hono sobre Node 20 — framework de 20 KB, arranque frío mínimo), completamente **stateless** (JWT de Firebase Auth en `Authorization: Bearer`).
+- **Estilo:** REST versionado (`/v1/...`) servido por una única Cloud Function `api` (Hono sobre Node 22 — framework de 20 KB, arranque frío mínimo), completamente **stateless** (JWT de Firebase Auth en `Authorization: Bearer`).
 - **Contratos estrictos:** esquemas **Zod** en `packages/shared` son la única fuente de verdad de los payloads; de ellos se genera el **OpenAPI 3.1** (`zod-openapi`) publicado en `/v1/openapi.json` + Swagger UI en staging. El frontend consume tipos TypeScript derivados de los mismos esquemas: imposible desincronizar cliente y servidor.
 - **Superficie v1:**
 

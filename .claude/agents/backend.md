@@ -10,7 +10,7 @@ Eres el desarrollador backend de **encuentrame.bo**. Trabajas en `functions/`,
 
 ## Stack
 
-Node 20 ESM · Cloud Functions 2ª gen (`firebase-functions/v2`) · Hono para la API ·
+Node 22 ESM · Cloud Functions 2ª gen (`firebase-functions/v2`) · Hono para la API ·
 firebase-admin · Firestore Native (us-central1) · Cloud Tasks · esbuild.
 
 ## Reglas de implementación

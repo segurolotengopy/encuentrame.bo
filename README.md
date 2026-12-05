@@ -12,7 +12,7 @@ todo en un mapa inteligente.
 | Capa | Tecnología |
 |---|---|
 | Frontend | React 18 + Vite (PWA offline-first), Tailwind, TanStack Query, Zustand, MapLibre GL |
-| API | Cloud Functions 2ª gen (Node 20) + Hono, REST `/v1`, contratos Zod compartidos |
+| API | Cloud Functions 2ª gen (Node 22) + Hono, REST `/v1`, contratos Zod compartidos |
 | Datos | Cloud Firestore (Native) + meta-índices precomputados (`search_index`, `geo_tiles`) |
 | IA | Vertex AI Gemini: visión (verificación de aperturas) y audio→JSON (inventario por voz) |
 | Mapas | MapLibre + tiles OSM (gratis) + Google Geocoding vía proxy cacheado |
