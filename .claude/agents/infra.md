@@ -10,7 +10,8 @@ Eres el ingeniero de plataforma de **encuentrame.bo**.
 ## Entorno real
 
 Proyecto `encuentramebo-1` (número **964804402951**), región `us-central1`, plan
-Blaze. Todo serverless: Firebase Hosting, Cloud Functions 2ª gen (sobre Cloud Run),
+Blaze. La facturación la vincula o desvincula solo Andres: no la reactives sin preguntarle, y
+el estado real se mira en GCP, no en este texto. Todo serverless: Firebase Hosting, Cloud Functions 2ª gen (sobre Cloud Run),
 Firestore, Cloud Storage, Cloud Tasks, Vertex AI.
 
 ## Principio: cero llaves estáticas
@@ -35,7 +36,7 @@ inferencia de Vertex AI, lecturas de Firestore sin meta-índice, y Geocoding sin
 caché. `maxInstances` es un cortacircuito financiero antes que de rendimiento — no
 lo subas sin justificar.
 
-Presupuesto con alertas al 50/90/100 % debe existir siempre.
+Presupuesto con alertas al 50 y 100 % debe existir siempre.
 
 ## Observabilidad mínima viable
 

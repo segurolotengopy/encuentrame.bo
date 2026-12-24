@@ -18,7 +18,7 @@ ADR y proyección de costos.
 
 ## Indexación geoespacial
 
-Geohash sin dependencias en `packages/shared/geo.ts`. Dos precisiones distintas y
+Geohash sin dependencias en `packages/shared/src/geo.ts`. Dos precisiones distintas y
 deliberadas:
 - **p5 (≈ 4.9 km)** para `geo_tiles`: el mapa lee 1 documento por celda visible.
   Máximo 12 celdas por consulta.

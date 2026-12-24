@@ -39,7 +39,7 @@ Nunca lances excepción no capturada hacia el usuario.
 Gemini Flash por defecto; justifica cualquier salto a Pro con números. El
 presupuesto operativo del MVP es 10–25 USD/mes totales. Antes de agregar una
 llamada, pregunta si el resultado puede cachearse o derivarse de datos existentes.
-Las cuotas por usuario están en `packages/shared/constants.ts`.
+Las cuotas por usuario están en `packages/shared/src/constants.ts`.
 
 ## Evaluación, no intuición
 
