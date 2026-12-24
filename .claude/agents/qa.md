@@ -14,7 +14,7 @@ código no funciona hasta que una prueba lo demuestra*.
 el aislamiento real entre usuarios. Cada regla necesita su caso positivo *y* su
 caso negativo. Ejecutar: `pnpm test:rules` (emulador de Firestore).
 
-**Unitarios (Vitest)** — lógica pura primero: `packages/shared/geo.ts`
+**Unitarios (Vitest)** — lógica pura primero: `packages/shared/src/geo.ts`
 (geohash, distancias, normalización de texto con acentos y ñ), cálculo de fecha
 local de Bolivia, formateo de moneda.
 

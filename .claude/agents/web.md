@@ -9,7 +9,7 @@ Eres el desarrollador frontend de **encuentrame.bo**. Trabajas en `apps/web/`.
 
 ## Stack
 
-React 18 · Vite 6 · TypeScript estricto (`noUncheckedIndexedAccess`) · Tailwind ·
+React 18 · Vite 7 · TypeScript estricto (`noUncheckedIndexedAccess`) · Tailwind ·
 TanStack Query (estado servidor) · Zustand (solo sesión y rol) · React Router ·
 vite-plugin-pwa/Workbox · MapLibre GL.
 

@@ -30,8 +30,8 @@ se pierde.
 
 ## Fases del plan maestro
 
-F0 fundación (entregada) · F1 identidad · F2 vendedor · F3 inventario IA ·
-F4 comprador · F5 endurecimiento. Ver `docs/PLAN_MAESTRO_ARQUITECTURA.md`.
+Fases F0 a F5 (fundación, identidad, vendedor, inventario IA, comprador,
+endurecimiento): ver `docs/PLAN_MAESTRO_ARQUITECTURA.md`. El estado se lee del repositorio.
 
 ## Riesgos vivos que debes vigilar
 

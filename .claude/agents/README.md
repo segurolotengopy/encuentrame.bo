@@ -1,6 +1,6 @@
 # Agentes de encuentrame.bo
 
-Once agentes especializados para Claude Code. Se activan de dos maneras: Claude los
+Agentes especializados para Claude Code. Se activan de dos maneras: Claude los
 invoca solo cuando la tarea coincide con su `description`, o usted los llama por
 nombre (*"usa el agente seguridad para revisar este PR"*).
 
@@ -17,7 +17,7 @@ nombre (*"usa el agente seguridad para revisar este PR"*).
 | `datos` | Esquema, migraciones, calidad de datos, métricas | Escritura | sonnet |
 | `seguridad` | Rules, OWASP, IAM, secretos, privacidad | **Solo lectura** | opus |
 | `qa` | Tests de Rules, unitarios, k6, casos borde | Escritura | sonnet |
-| `revisor-codigo` | Revisión del diff tras implementar y antes del PR: corrección, reglas de `CLAUDE.md`, pruebas | **Solo lectura** | opus |
+| `revisor-codigo` (global, en `~/.claude/agents/`) | Revisión del diff tras implementar y antes del PR: corrección, reglas de `CLAUDE.md`, pruebas | **Solo lectura** | opus |
 | `infra` | WIF, CI/CD, costos, observabilidad, runbooks | Escritura | sonnet |
 | `proyectos` | Estado real, riesgos, criterios de cierre | Lectura + docs | sonnet |
 
@@ -30,7 +30,7 @@ separación — es la razón por la que un auditor externo tiene valor.
 
 **2. Los modelos están escalonados por tipo de trabajo, no por importancia.**
 `opus` donde el costo de equivocarse es alto y el razonamiento es abierto
-(arquitectura, seguridad, calidad de IA). `sonnet` donde el patrón está
+(arquitectura, seguridad, revisión). `sonnet` donde el patrón está
 establecido y lo que se necesita es ejecución consistente. Poner todo en el modelo
 más caro no mejora el resultado: lo encarece y lo hace más lento.
 
@@ -72,8 +72,8 @@ paralelo producen conflictos. Sí puede paralelizar dominios distintos
 
 **Los agentes heredan `CLAUDE.md`** de la raíz del repositorio: las reglas
 transversales viven ahí y no se repiten en cada archivo. Si cambia una regla del
-proyecto, cámbiela en `CLAUDE.md`, no en once lugares.
+proyecto, cámbiela en `CLAUDE.md`, no en cada agente.
 
 **Manténgalos vivos.** Cuando un agente se equivoque de la misma forma dos veces,
-esa corrección pertenece a su archivo. Estos once documentos son la memoria
+esa corrección pertenece a su archivo. Estos documentos son la memoria
 operativa del equipo: valen tanto como el código.

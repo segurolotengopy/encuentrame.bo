@@ -21,13 +21,13 @@ Proyecto GCP: `encuentramebo-1` (us-central1). Deploy SOLO vía GitHub Actions (
 
 ## Presupuesto de rendimiento
 - Bundle inicial de la web < 170 KB gzip (usuarios 2G/3G, gama baja).
-- MapLibre y Firebase en chunks separados (ya configurado en vite.config.ts).
+- MapLibre y Firebase quedan en chunks diferidos por `import()` dinámico; no usar `manualChunks` (ver el comentario en `vite.config.ts`).
 
 ## Comandos útiles
 pnpm emulators · pnpm dev · pnpm typecheck · pnpm test:rules · pnpm migrate
 
 ## Agentes especializados
-El equipo trabaja con once agentes en `.claude/agents/` (ver su README para el mapa
+El equipo trabaja con los agentes de `.claude/agents/` (ver su README para el mapa
 de responsabilidades y las cadenas de trabajo). Reglas de uso:
 - `seguridad` es de solo lectura por diseño: audita, no corrige. La corrección la
   aplica el agente de dominio y luego se re-verifica.
@@ -36,10 +36,11 @@ de responsabilidades y las cadenas de trabajo). Reglas de uso:
 
 ## Delegación entre agentes y costo
 
-La sesión principal orquesta y no codifica tareas extensas por sí misma. El modelo de cada agente está fijado en el campo `model` de su archivo en `.claude/agents/` (esa es la fuente de verdad): **Opus** para planificar y revisar, donde el razonamiento decide el resultado; **Sonnet** para ejecutar lo ya planificado.
+El modelo de cada agente está fijado en el campo `model` de su archivo (`.claude/agents/` del repositorio o `~/.claude/agents/`; esa es la fuente de verdad): lo decide quién verifica la salida del agente: **Sonnet** cuando después pasan pruebas o un revisor en Opus (ejecutar lo ya planificado); **Opus** cuando la salida es el veredicto o la cifra y nadie la vuelve a mirar (planificar, revisar, seguridad).
 
-1. Cambio que toca más de un archivo, una regla de negocio, datos persistidos o una integración: `arquitecto` → el agente de dominio (`backend`, `web`, `api`, `datos`, `maps`, `ia`, `infra`) → `revisor-codigo` (y `seguridad` y `qa` antes de fusionar a `main`).
-2. Búsquedas amplias en el código: delegar en el agente integrado `Explore` (modelo económico) en vez de leer muchos archivos en la sesión principal.
-3. Al delegar, pasar rutas, el plan y el criterio de terminado; no pegar contenido extenso. Cada subagente vuelve a cargar este archivo y lee lo demás por ruta.
-4. No usar el modo rápido (*fast mode*) salvo pedido explícito: cuesta el doble por token.
-5. **Este archivo es estable.** No registrar aquí avances, estado, fechas de sesión ni pendientes (van en el historial de git, en los PR o en `docs/`). Un `CLAUDE.md` que no cambia entre sesiones permite reutilizar la caché de contexto en la sesión principal y en cada subagente; cada edición la invalida.
+1. Delegar cuesta: cada subagente vuelve a leer el contexto y su informe hay que releerlo. Use `arquitecto` cuando el cambio exija decisiones de diseño (regla de negocio, datos persistidos, integración, límite entre módulos), y los agentes de dominio (`backend`, `web`, `api`, `datos`, `maps`, `ia`, `infra`) para piezas grandes e independientes de un plan ya hecho. Los cambios mecánicos o cortos se hacen directamente, aunque toquen varios archivos. Todo cambio pasa, antes del PR, por `revisor-codigo` (un agente que no escribió el cambio), y `seguridad` y `qa` lo revisan antes de fusionar a `main`.
+2. Búsquedas amplias en el código: delegar en el agente integrado `Explore` (modelo económico) en vez de leer muchos archivos en la sesión principal. Al lanzar subagentes de exploración o de lectura masiva, usar `model: haiku`.
+3. Planificar con Opus en una sesión corta y separada y ejecutar con Sonnet en otra, que es el modelo por defecto de la sesión. Para abrir la de Opus sin cambiar ese valor por defecto, usar `claude --model opus` o la tecla `s` del selector de `/model`: `/model opus` a secas lo guardaría como nuevo valor por defecto. No alternar de modelo dentro de una misma sesión (cada modelo tiene su propia caché de prompts). No dejar a Opus iterando sobre errores de compilación o de pruebas.
+4. Al delegar, pasar rutas, el plan y el criterio de terminado; no pegar contenido extenso. Cada subagente vuelve a cargar este archivo y lee lo demás por ruta.
+5. No usar el modo rápido (*fast mode*) salvo pedido explícito: cuesta el doble por token.
+6. **Este archivo es estable.** No registrar aquí avances, estado, fechas de sesión ni pendientes (van en el historial de git, en los PR o en `docs/`). Un `CLAUDE.md` que no cambia entre sesiones permite reutilizar la caché de contexto en la sesión principal y en cada subagente; cada edición la invalida.
