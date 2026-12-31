@@ -199,7 +199,7 @@ main → todo lo anterior + semantic-release → deploy Hosting + Functions + Ru
 
 - **Capa 1 — App Check:** corta bots y scripts (el costo de ataque sube drásticamente).
 - **Capa 2 — middleware de la API:** ventana deslizante por `uid` y por IP (almacén en Firestore con TTL, sin costo de Redis en MVP): p. ej. `POST /openings` máx. 20/día/vendedor (negocio real: ~1–3), `inventory/voice` 60/día, `search` 120/min/usuario, `geocode` 10/min. HTTP 429 con `Retry-After`.
-- **Capa 3 — cuotas de plataforma:** límites de concurrencia por función (`maxInstances`) como cortacircuito de costo, presupuesto GCP con alertas al 50/80/100 %, y cuotas de API de Google (Geocoding) fijadas en consola.
+- **Capa 3 — cuotas de plataforma:** límites de concurrencia por función (`maxInstances`) como cortacircuito de costo, presupuesto GCP con alertas al 50 y 100 %, y cuotas de API de Google (Geocoding) fijadas en consola.
 - Los endpoints con IA (los más caros) tienen además **presupuesto por usuario** en `config/quotas` — el sistema degrada a entrada manual si un usuario agota su cupo de voz.
 
 ### 2.8 Estrategia de caché multinivel (+ meta-indexing y asincronía)
@@ -268,6 +268,10 @@ encuentrame.bo/
 
 ## 4. Administración segura del proyecto GCP `encuentramebo-1`
 
+> **Registro del diseño inicial, no instrucciones para ejecutar.** Rige `CLAUDE.md`: está
+> prohibido crear llaves de service account, y modificar IAM exige confirmación del titular. Los pendientes de seguridad de
+> esta sección siguen vigentes hasta comprobarse.
+
 **Hallazgo:** las llaves guardadas en la carpeta (`Carlos Key.txt`, `Luan Key.txt`) son de **AWS IAM** — no aplican a GCP. La cuenta `alberdi.andres@gmail.com` es Owner, pero una cuenta de usuario Google no tiene llaves descargables (y jamás deben usarse credenciales de Owner para operar). El procedimiento correcto, de mínimo privilegio y en dos vías complementarias:
 
 ### Vía A (obligatoria) — CI/CD sin llaves con Workload Identity Federation
@@ -332,7 +336,7 @@ gcloud services enable firestore.googleapis.com cloudfunctions.googleapis.com \
 # Crear base Firestore (Native) y bucket
 gcloud firestore databases create --location=us-central1
 # Consola Firebase: activar Authentication (Google + email), Storage, App Check
-# Facturación: plan Blaze requerido para Functions/Vertex + presupuesto con alertas (sugerido: 25 USD/mes inicial)
+# Facturación: plan Blaze requerido para Functions/Vertex + presupuesto con alertas (alerta actual: 5 USD/mes)
 ```
 
 ### GitHub — endurecimiento del repositorio
@@ -369,7 +373,7 @@ Integridad transaccional: el escenario de escritura concurrente dispara 50 apert
 | **F4 — Comprador** | Mapa vivo MapLibre + geo_tiles · búsqueda multi-criterio vía search_index · detalle de puesto | 2 sesiones |
 | **F5 — Endurecimiento** | Rate limiting completo · k6 (4 escenarios) · presupuestos/alertas · auditoría OWASP · runbooks | 1–2 sesiones |
 
-**Costo operativo estimado del MVP** (100 vendedores, 1 000 compradores/mes): Firestore + Functions + Hosting ≈ 0–5 USD (mayormente capa gratuita del plan Blaze) · Vertex AI (Gemini Flash, ~3 000 verificaciones + 6 000 audios) ≈ 5–15 USD · Geocoding (proxy cacheado) ≈ 0–3 USD · **Total ≈ 10–25 USD/mes**, con alerta de presupuesto en 25 USD.
+**Costo operativo estimado del MVP** (100 vendedores, 1 000 compradores/mes): Firestore + Functions + Hosting ≈ 0–5 USD (mayormente capa gratuita del plan Blaze) · Vertex AI (Gemini Flash, ~3 000 verificaciones + 6 000 audios) ≈ 5–15 USD · Geocoding (proxy cacheado) ≈ 0–3 USD · **Total ≈ 10–25 USD/mes**, con alerta de presupuesto en 5 USD.
 
 ---
 

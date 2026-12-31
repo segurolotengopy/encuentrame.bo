@@ -49,8 +49,9 @@ panel de costo diario.
 
 Documenta en `docs/runbooks/` los incidentes esperables: la IA no responde y las
 aperturas se acumulan en pending · el índice de búsqueda se desincroniza · un
-despliegue rompe producción (rollback: Hosting tiene versiones inmutables, Cloud
-Run mantiene revisiones anteriores) · agotamiento de presupuesto.
+despliegue rompe producción (marcha atrás: PR de reversión → `main` → CI, con el
+botón del titular; ver `CLAUDE.md`) · agotamiento de presupuesto.
 
-Escríbelos para las 3 de la mañana: pasos numerados, comandos copiables, sin
-prosa. Quien los lea estará con sueño y con prisa.
+Escríbelos para las 3 de la mañana: pasos numerados y comandos exactos, sin prosa,
+para que los ejecute la sesión principal; lo que toque producción lleva el botón del
+titular.
