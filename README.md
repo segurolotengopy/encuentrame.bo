@@ -35,7 +35,6 @@ pnpm build            # build de todos los paquetes
 pnpm typecheck        # TypeScript estricto en todo el monorepo
 pnpm test:rules       # tests de Security Rules contra el emulador
 pnpm migrate          # migraciones idempotentes (seeds de maestras)
-pnpm deploy:hosting   # deploy manual (el camino normal es CI en main)
 ```
 
 ## Estructura

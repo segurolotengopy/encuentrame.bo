@@ -7,6 +7,12 @@ despliega la aplicación automáticamente.
 
 ---
 
+> **Registro del alta inicial.** Los pasos los ejecuta la sesión principal; si alguno
+> exige a una persona, se le pide con un botón. Repetir un paso de facturación, App Check
+> o IAM también pide botón. La facturación (paso 2.3) la vincula o
+> desvincula solo el titular: no se reactiva sin preguntarle. Si algo choca con
+> `CLAUDE.md`, manda `CLAUDE.md`.
+
 ## Bloque 1 — GitHub: las 3 variables del despliegue
 
 **Solo se cargan tres variables.** (La configuración de Firebase ya no va aquí:
@@ -67,7 +73,7 @@ estimado del MVP es de 10–25 USD/mes, y la capa gratuita cubre buena parte.
 
 **Inmediatamente después, ponga un tope de alerta:**
 `https://console.cloud.google.com/billing` → **Presupuestos y alertas** →
-**Crear presupuesto** → importe **25 USD** → alertas al 50 %, 90 % y 100 %.
+**Crear presupuesto** → importe **5 USD** → alertas al 50 % y 100 %.
 
 ### 2.4 Registrar la app web (de aquí salen los valores del Bloque 3)
 **⚙️ (junto a "Descripción general del proyecto")** → **Configuración del proyecto**
